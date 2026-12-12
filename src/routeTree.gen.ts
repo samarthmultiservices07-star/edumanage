@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as AppRouteImport } from './routes/_app'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as SignupRouteImport } from './routes/signup'
 import { Route as AppIndexRouteImport } from './routes/_app/index'
 import { Route as AppAdmissionRouteImport } from './routes/_app/admission'
 import { Route as AppAttendanceRouteImport } from './routes/_app/attendance'
@@ -18,6 +19,7 @@ import { Route as AppDeskRouteImport } from './routes/_app/desk'
 import { Route as AppExamsRouteImport } from './routes/_app/exams'
 import { Route as AppFeesRouteImport } from './routes/_app/fees'
 import { Route as AppInstitutionRouteImport } from './routes/_app/institution'
+import { Route as AppOnboardRouteImport } from './routes/_app/onboard'
 import { Route as AppPeopleRouteImport } from './routes/_app/people'
 import { Route as AppStudentsRouteImport } from './routes/_app/students'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
@@ -29,6 +31,11 @@ const AppRoute = AppRouteImport.update({
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
   path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SignupRoute = SignupRouteImport.update({
+  id: '/signup',
+  path: '/signup',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AppIndexRoute = AppIndexRouteImport.update({
@@ -66,6 +73,11 @@ const AppInstitutionRoute = AppInstitutionRouteImport.update({
   path: '/institution',
   getParentRoute: () => AppRoute,
 } as any)
+const AppOnboardRoute = AppOnboardRouteImport.update({
+  id: '/onboard',
+  path: '/onboard',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppPeopleRoute = AppPeopleRouteImport.update({
   id: '/people',
   path: '/people',
@@ -85,24 +97,28 @@ const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof AppIndexRoute
   '/login': typeof LoginRoute
+  '/signup': typeof SignupRoute
   '/admission': typeof AppAdmissionRoute
   '/attendance': typeof AppAttendanceRoute
   '/desk': typeof AppDeskRoute
   '/exams': typeof AppExamsRoute
   '/fees': typeof AppFeesRoute
   '/institution': typeof AppInstitutionRoute
+  '/onboard': typeof AppOnboardRoute
   '/people': typeof AppPeopleRoute
   '/students': typeof AppStudentsRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRoutesByTo {
   '/login': typeof LoginRoute
+  '/signup': typeof SignupRoute
   '/admission': typeof AppAdmissionRoute
   '/attendance': typeof AppAttendanceRoute
   '/desk': typeof AppDeskRoute
   '/exams': typeof AppExamsRoute
   '/fees': typeof AppFeesRoute
   '/institution': typeof AppInstitutionRoute
+  '/onboard': typeof AppOnboardRoute
   '/people': typeof AppPeopleRoute
   '/students': typeof AppStudentsRoute
   '/': typeof AppIndexRoute
@@ -112,12 +128,14 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_app': typeof AppRouteWithChildren
   '/login': typeof LoginRoute
+  '/signup': typeof SignupRoute
   '/_app/admission': typeof AppAdmissionRoute
   '/_app/attendance': typeof AppAttendanceRoute
   '/_app/desk': typeof AppDeskRoute
   '/_app/exams': typeof AppExamsRoute
   '/_app/fees': typeof AppFeesRoute
   '/_app/institution': typeof AppInstitutionRoute
+  '/_app/onboard': typeof AppOnboardRoute
   '/_app/people': typeof AppPeopleRoute
   '/_app/students': typeof AppStudentsRoute
   '/_app/': typeof AppIndexRoute
@@ -128,24 +146,28 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/login'
+    | '/signup'
     | '/admission'
     | '/attendance'
     | '/desk'
     | '/exams'
     | '/fees'
     | '/institution'
+    | '/onboard'
     | '/people'
     | '/students'
     | '/api/auth/$'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/login'
+    | '/signup'
     | '/admission'
     | '/attendance'
     | '/desk'
     | '/exams'
     | '/fees'
     | '/institution'
+    | '/onboard'
     | '/people'
     | '/students'
     | '/'
@@ -154,12 +176,14 @@ export interface FileRouteTypes {
     | '__root__'
     | '/_app'
     | '/login'
+    | '/signup'
     | '/_app/admission'
     | '/_app/attendance'
     | '/_app/desk'
     | '/_app/exams'
     | '/_app/fees'
     | '/_app/institution'
+    | '/_app/onboard'
     | '/_app/people'
     | '/_app/students'
     | '/_app/'
@@ -169,6 +193,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   AppRoute: typeof AppRouteWithChildren
   LoginRoute: typeof LoginRoute
+  SignupRoute: typeof SignupRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
 }
 
@@ -186,6 +211,13 @@ declare module '@tanstack/react-router' {
       path: '/login'
       fullPath: '/login'
       preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/signup': {
+      id: '/signup'
+      path: '/signup'
+      fullPath: '/signup'
+      preLoaderRoute: typeof SignupRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_app/': {
@@ -237,6 +269,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppInstitutionRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/onboard': {
+      id: '/_app/onboard'
+      path: '/onboard'
+      fullPath: '/onboard'
+      preLoaderRoute: typeof AppOnboardRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/people': {
       id: '/_app/people'
       path: '/people'
@@ -268,6 +307,7 @@ interface AppRouteChildren {
   AppExamsRoute: typeof AppExamsRoute
   AppFeesRoute: typeof AppFeesRoute
   AppInstitutionRoute: typeof AppInstitutionRoute
+  AppOnboardRoute: typeof AppOnboardRoute
   AppPeopleRoute: typeof AppPeopleRoute
   AppStudentsRoute: typeof AppStudentsRoute
   AppIndexRoute: typeof AppIndexRoute
@@ -280,6 +320,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppExamsRoute: AppExamsRoute,
   AppFeesRoute: AppFeesRoute,
   AppInstitutionRoute: AppInstitutionRoute,
+  AppOnboardRoute: AppOnboardRoute,
   AppPeopleRoute: AppPeopleRoute,
   AppStudentsRoute: AppStudentsRoute,
   AppIndexRoute: AppIndexRoute,
@@ -290,6 +331,7 @@ const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
 const rootRouteChildren: RootRouteChildren = {
   AppRoute: AppRouteWithChildren,
   LoginRoute: LoginRoute,
+  SignupRoute: SignupRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
 }
 export const routeTree = rootRouteImport

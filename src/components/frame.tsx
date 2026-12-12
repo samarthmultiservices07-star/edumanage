@@ -57,14 +57,17 @@ export function Frame() {
     }
   }, [desk.data?.active?.institution_id]);
   const perms = desk.data?.perms;
+  const setup = Boolean(desk.data && !desk.data.active);
   const items = useMemo(
     () =>
       NAV.filter((item) => {
         if (!item.module) return true;
         if (!desk.data?.active) return false;
         return perms?.[item.module]?.view !== false;
-      }),
-    [desk.data?.active, perms],
+      }).map((item) =>
+        setup && item.to === "/desk" ? { ...item, to: "/onboard" as const, label: "Setup" } : item,
+      ),
+    [desk.data?.active, perms, setup],
   );
 
   useEffect(() => {
@@ -161,13 +164,22 @@ export function Frame() {
               {active?.institution_name ?? "No institution yet"}
             </span>
           )}
-          <button
-            type="button"
-            className="inline-flex h-11 items-center gap-1 rounded-lg bg-accent px-3 text-sm font-semibold text-on-accent"
-            onClick={() => window.dispatchEvent(new Event("erp:new"))}
-          >
-            <Plus size={16} /> New
-          </button>
+          {desk.isSuccess && !active ? (
+            <Link
+              to="/onboard"
+              className="inline-flex h-11 items-center rounded-lg bg-accent px-3 text-sm font-semibold text-on-accent"
+            >
+              Finish setup
+            </Link>
+          ) : (
+            <button
+              type="button"
+              className="inline-flex h-11 items-center gap-1 rounded-lg bg-accent px-3 text-sm font-semibold text-on-accent"
+              onClick={() => window.dispatchEvent(new Event("erp:new"))}
+            >
+              <Plus size={16} /> New
+            </button>
+          )}
           <UserButton />
         </header>
         <main className="min-w-0 flex-1 p-4 md:p-6">
@@ -252,7 +264,12 @@ function NavList({
   path,
   onPick,
 }: {
-  items: readonly (typeof NAV)[number][];
+  items: readonly {
+    to: "/desk" | "/onboard" | "/institution" | "/people" | "/admission" | "/students" | "/attendance" | "/exams" | "/fees";
+    label: string;
+    alt: string;
+    icon: (typeof NAV)[number]["icon"];
+  }[];
   path: string;
   onPick: () => void;
 }) {
