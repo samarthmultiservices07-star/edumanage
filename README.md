@@ -2,7 +2,7 @@
 
 School and college desk for one institution at a time: admissions, students, attendance, exams, and fees.
 
-Phase 1 is a web app (English UI). Sign in, create the institution, then use the left navigation.
+Phase 1 is a web app. Sign in, create the institution, then use the left navigation. Visitors who are not signed in see the landing page.
 
 ## What is in Phase 1
 
@@ -14,18 +14,14 @@ Phase 1 is a web app (English UI). Sign in, create the institution, then use the
 - Exams and marks
 - Fee structures and receipts
 
-Parent and student portals, offline mode, SMS/WhatsApp, Flutter apps, and Cloudflare Containers are not in this preview.
+Parent and student portals, offline mode, and SMS/WhatsApp are not in this preview.
 
-## Data
+## Stack
 
-Neon Postgres 17, Singapore (`aws-ap-southeast-1`):
+- **GitHub:** [samarthmultiservices07-star/edumanage](https://github.com/samarthmultiservices07-star/edumanage)
+- **Vercel:** the web app. Every push to `main` deploys.
+- **Neon Postgres 17, Singapore** (`aws-ap-southeast-1`): project **EduManage**, id `wild-sunset-98256726`, database `edumanage`
 
-- Project: **EduManage**
-- Project id: `wild-sunset-98256726`
-- Database: `edumanage`
+Schema lives in `migrations/`. Do not put connection strings in this repository. Vercel reads `DATABASE_URL` from its environment, not from the repo.
 
-Schema lives in `migrations/`. Do not put connection strings in this repository. Publishing the live preview uses the host’s own database, separate from this Neon project, unless `DATABASE_URL` is wired later.
-
-## Stack of this repo
-
-TanStack Start, React, Tailwind, Better Auth, Neon Postgres. The product PRD also describes Flutter and a Dart API on Cloudflare; that is a later target, not this codebase.
+TanStack Start, React, Tailwind, Better Auth.
