@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { collectFee, listFees, listStudents, saveFeeStructure, studentDues } from "@/lib/erp/api";
 import { institutionIdOf, useDesk } from "@/lib/erp/use-desk";
 import { Button, Card, Empty, Field, control } from "@/components/kit";
+import { SearchSelect } from "@/components/search-select";
 
 export const Route = createFileRoute("/_app/fees")({ component: FeesPage });
 
@@ -98,9 +99,12 @@ function StructureForm({
         }}
       >
         <Field label="Class">
-          <select className={control} value={classId} onChange={(e) => setClassId(e.target.value)}>
-            {classes.map((c) => <option key={c.id} value={c.id}>{c.class_name}</option>)}
-          </select>
+          <SearchSelect
+            value={classId}
+            onChange={setClassId}
+            options={classes.map((c) => ({ value: c.id, label: c.class_name }))}
+            placeholder="Class"
+          />
         </Field>
         <Field label="Fee head"><input className={control} value={feeHead} onChange={(e) => setFeeHead(e.target.value)} /></Field>
         <Field label="Instalment"><input className={control} value={installmentNo} onChange={(e) => setInstallmentNo(e.target.value)} /></Field>
@@ -152,20 +156,37 @@ function Collect({ institutionId, onSaved }: { institutionId: string; onSaved: (
         }}
       >
         <Field label="Student">
-          <select className={control} value={chosen} onChange={(e) => { setStudentId(e.target.value); setFeeStructureId(""); }}>
-            {(students.data ?? []).map((s) => <option key={String(s.id)} value={String(s.id)}>{String(s.full_name)} · {String(s.gr_no)}</option>)}
-          </select>
+          <SearchSelect
+            value={chosen}
+            onChange={(value) => {
+              setStudentId(value);
+              setFeeStructureId("");
+            }}
+            options={(students.data ?? []).map((s) => ({
+              value: String(s.id),
+              label: `${String(s.full_name)} · ${String(s.gr_no)}`,
+            }))}
+            placeholder="Student"
+          />
         </Field>
         <Field label="Pending instalment">
-          <select className={control} value={head} onChange={(e) => setFeeStructureId(e.target.value)}>
-            {pending.map((d) => <option key={d.id} value={d.id}>{d.fee_head} #{d.installment_no} · ₹{Number(d.amount) - Number(d.paid)}</option>)}
-          </select>
+          <SearchSelect
+            value={head}
+            onChange={setFeeStructureId}
+            options={pending.map((d) => ({
+              value: d.id,
+              label: `${d.fee_head} #${d.installment_no} · ₹${Number(d.amount) - Number(d.paid)}`,
+            }))}
+            placeholder="Instalment"
+          />
         </Field>
         <Field label={`Amount (due ₹${left})`}><input className={control} value={amountPaid} onChange={(e) => setAmountPaid(e.target.value)} required /></Field>
         <Field label="Mode">
-          <select className={control} value={payMode} onChange={(e) => setPayMode(e.target.value as "Cash")}>
-            <option>Cash</option><option>UPI</option><option>Bank</option><option>Cheque</option>
-          </select>
+          <SearchSelect
+            value={payMode}
+            onChange={(value) => setPayMode(value as "Cash")}
+            options={["Cash", "UPI", "Bank", "Cheque"].map((value) => ({ value, label: value }))}
+          />
         </Field>
         <Field label="Reference"><input className={control} value={refNo} onChange={(e) => setRefNo(e.target.value)} /></Field>
         <div className="flex items-end"><Button type="submit">Save receipt</Button></div>

@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { listExams, marksSheet, saveExam, saveMarks } from "@/lib/erp/api";
 import { institutionIdOf, useDesk } from "@/lib/erp/use-desk";
 import { Button, Card, Empty, Field, control } from "@/components/kit";
+import { SearchSelect } from "@/components/search-select";
 
 export const Route = createFileRoute("/_app/exams")({ component: ExamsPage });
 
@@ -91,9 +92,12 @@ function ExamForm({
     >
       <Field label="Exam name"><input className={control} required value={name} onChange={(e) => setName(e.target.value)} /></Field>
       <Field label="Class">
-        <select className={control} value={classId} onChange={(e) => setClassId(e.target.value)}>
-          {classes.map((c) => <option key={c.id} value={c.id}>{c.class_name}</option>)}
-        </select>
+        <SearchSelect
+          value={classId}
+          onChange={setClassId}
+          options={classes.map((c) => ({ value: c.id, label: c.class_name }))}
+          placeholder="Class"
+        />
       </Field>
       <Field label="Subject"><input className={control} required value={subjectName} onChange={(e) => setSubjectName(e.target.value)} /></Field>
       <Field label="Date"><input className={control} type="date" required value={examDate} onChange={(e) => setExamDate(e.target.value)} /></Field>

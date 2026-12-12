@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { listAdmissions, saveAdmission } from "@/lib/erp/api";
 import { institutionIdOf, useDesk } from "@/lib/erp/use-desk";
 import { Button, Card, Empty, Field, control } from "@/components/kit";
+import { SearchSelect } from "@/components/search-select";
 
 export const Route = createFileRoute("/_app/admission")({ component: AdmissionPage });
 
@@ -110,26 +111,39 @@ function AdmissionForm({
       <Field label="Student name"><input className={control} required value={form.applicantName} onChange={(e) => setForm({ ...form, applicantName: e.target.value })} /></Field>
       <Field label="Date of birth"><input className={control} type="date" required value={form.dob} onChange={(e) => setForm({ ...form, dob: e.target.value })} /></Field>
       <Field label="Class">
-        <select className={control} value={form.classId} onChange={(e) => setForm({ ...form, classId: e.target.value })}>
-          {classes.map((c) => <option key={c.id} value={c.id}>{c.class_name}</option>)}
-        </select>
+        <SearchSelect
+          value={form.classId}
+          onChange={(value) => setForm({ ...form, classId: value })}
+          options={classes.map((c) => ({ value: c.id, label: c.class_name }))}
+          placeholder="Class"
+        />
       </Field>
       <Field label="Guardian mobile"><input className={control} required value={form.guardianPhone} onChange={(e) => setForm({ ...form, guardianPhone: e.target.value })} /></Field>
       <Field label="Admission type">
-        <select className={control} value={form.admissionType} onChange={(e) => setForm({ ...form, admissionType: e.target.value as "New" })}>
-          <option>New</option><option>Transfer</option><option>RTE</option>
-        </select>
+        <SearchSelect
+          value={form.admissionType}
+          onChange={(value) => setForm({ ...form, admissionType: value as "New" })}
+          options={["New", "Transfer", "RTE"].map((value) => ({ value, label: value }))}
+        />
       </Field>
       <Field label="Status">
-        <select className={control} value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value as "Applied" })}>
-          <option>Applied</option><option>Verification</option><option>Provisional</option><option>Confirmed</option>
-        </select>
+        <SearchSelect
+          value={form.status}
+          onChange={(value) => setForm({ ...form, status: value as "Applied" })}
+          options={["Applied", "Verification", "Provisional", "Confirmed"].map((value) => ({ value, label: value }))}
+        />
       </Field>
       <Field label="Previous school"><input className={control} value={form.previousSchool} onChange={(e) => setForm({ ...form, previousSchool: e.target.value })} /></Field>
       <Field label="TC">
-        <select className={control} value={form.tcStatus} onChange={(e) => setForm({ ...form, tcStatus: e.target.value as "" })}>
-          <option value="">—</option><option>Received</option><option>Pending</option>
-        </select>
+        <SearchSelect
+          value={form.tcStatus}
+          onChange={(value) => setForm({ ...form, tcStatus: value as "" })}
+          options={[
+            { value: "", label: "—" },
+            { value: "Received", label: "Received" },
+            { value: "Pending", label: "Pending" },
+          ]}
+        />
       </Field>
       <div className="flex gap-2 md:col-span-2">
         <Button type="submit">Save</Button>

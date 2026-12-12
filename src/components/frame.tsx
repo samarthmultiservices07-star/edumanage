@@ -16,6 +16,7 @@ import {
   X,
 } from "lucide-react";
 import { UserButton } from "@/lib/auth/gates";
+import { SearchSelect } from "@/components/search-select";
 import { getDesk } from "@/lib/erp/api";
 
 const NAV = [
@@ -145,20 +146,18 @@ export function Frame() {
             />
           </label>
           {desk.data && desk.data.memberships.length > 1 ? (
-            <select
-              className="h-11 max-w-40 rounded-lg border border-line bg-paper px-2 text-sm"
+            <SearchSelect
+              className="max-w-56"
               value={active?.institution_id ?? ""}
-              onChange={(e) => {
-                localStorage.setItem("edumanage.institution", e.target.value);
+              onChange={(value) => {
+                localStorage.setItem("edumanage.institution", value);
                 void qc.invalidateQueries({ queryKey: ["desk"] });
               }}
-            >
-              {desk.data.memberships.map((m) => (
-                <option key={m.institution_id} value={m.institution_id}>
-                  {m.institution_name}
-                </option>
-              ))}
-            </select>
+              options={desk.data.memberships.map((m) => ({
+                value: m.institution_id,
+                label: m.institution_name,
+              }))}
+            />
           ) : (
             <span className="hidden truncate text-sm text-muted lg:inline">
               {active?.institution_name ?? "No institution yet"}

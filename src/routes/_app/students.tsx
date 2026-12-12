@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { listStudents, saveStudent } from "@/lib/erp/api";
 import { institutionIdOf, useDesk } from "@/lib/erp/use-desk";
 import { Button, Card, Empty, Field, control } from "@/components/kit";
+import { SearchSelect } from "@/components/search-select";
 
 export const Route = createFileRoute("/_app/students")({ component: StudentsPage });
 
@@ -149,16 +150,21 @@ function StudentForm({
       <Field label="GR number"><input className={control} required value={form.grNo} onChange={(e) => setForm({ ...form, grNo: e.target.value })} /></Field>
       <Field label="Full name"><input className={control} required value={form.fullName} onChange={(e) => setForm({ ...form, fullName: e.target.value })} /></Field>
       <Field label="Gender">
-        <select className={control} value={form.gender} onChange={(e) => setForm({ ...form, gender: e.target.value as "Female" })}>
-          <option>Female</option><option>Male</option><option>Other</option>
-        </select>
+        <SearchSelect
+          value={form.gender}
+          onChange={(value) => setForm({ ...form, gender: value as "Female" })}
+          options={["Female", "Male", "Other"].map((value) => ({ value, label: value }))}
+        />
       </Field>
       <Field label="Date of birth"><input className={control} type="date" required value={form.dob} onChange={(e) => setForm({ ...form, dob: e.target.value })} /></Field>
       <Field label="Aadhaar last 4"><input className={control} maxLength={4} value={form.aadhaarLast4} onChange={(e) => setForm({ ...form, aadhaarLast4: e.target.value })} /></Field>
       <Field label="Division">
-        <select className={control} value={form.divisionId} onChange={(e) => setForm({ ...form, divisionId: e.target.value })}>
-          {divisions.map((d) => <option key={d.id} value={d.id}>{d.class_name} {d.division}</option>)}
-        </select>
+        <SearchSelect
+          value={form.divisionId}
+          onChange={(value) => setForm({ ...form, divisionId: value })}
+          options={divisions.map((d) => ({ value: d.id, label: `${d.class_name} ${d.division}` }))}
+          placeholder="Division"
+        />
       </Field>
       <Field label="Roll number"><input className={control} value={form.rollNo} onChange={(e) => setForm({ ...form, rollNo: e.target.value })} /></Field>
       <Field label="PEN / APAAR"><input className={control} value={form.penNo} placeholder="PEN" onChange={(e) => setForm({ ...form, penNo: e.target.value })} /></Field>

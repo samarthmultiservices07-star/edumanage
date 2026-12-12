@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { attendanceSheet, saveAttendance } from "@/lib/erp/api";
 import { institutionIdOf, useDesk } from "@/lib/erp/use-desk";
 import { Button, Card, Empty, control } from "@/components/kit";
+import { SearchSelect } from "@/components/search-select";
 
 export const Route = createFileRoute("/_app/attendance")({ component: AttendancePage });
 
@@ -66,9 +67,13 @@ function AttendancePage() {
       <h1 className="font-display text-4xl">Attendance</h1>
       <div className="flex flex-wrap gap-2">
         <input className={control} type="date" value={attDate} onChange={(e) => setAttDate(e.target.value)} />
-        <select className={control} value={activeDivision} onChange={(e) => setDivisionId(e.target.value)}>
-          {divisions.map((d) => <option key={d.id} value={d.id}>{d.class_name} {d.division}</option>)}
-        </select>
+        <SearchSelect
+          className="min-w-48"
+          value={activeDivision}
+          onChange={setDivisionId}
+          options={divisions.map((d) => ({ value: d.id, label: `${d.class_name} ${d.division}` }))}
+          placeholder="Division"
+        />
         <Button onClick={() => void save()}>Save</Button>
       </div>
       <Card>

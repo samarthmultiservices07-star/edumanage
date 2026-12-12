@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { addPerson, listPeople, savePermissions } from "@/lib/erp/api";
 import { institutionIdOf, useDesk } from "@/lib/erp/use-desk";
 import { Button, Card, Empty, Field, control } from "@/components/kit";
+import { SearchSelect } from "@/components/search-select";
 
 const MODULES = ["institution", "people", "admission", "students", "attendance", "exams", "fees"] as const;
 const ROLES = ["principal", "teacher", "clerk", "accountant"] as const;
@@ -108,13 +109,17 @@ function PersonForm({ institutionId, onClose, onSaved }: { institutionId: string
       <Field label="Mobile"><input className={control} required value={phone} onChange={(e) => setPhone(e.target.value)} /></Field>
       <Field label="Email"><input className={control} type="email" value={email} onChange={(e) => setEmail(e.target.value)} /></Field>
       <Field label="Role">
-        <select className={control} value={role} onChange={(e) => setRole(e.target.value)}>
-          <option value="principal">Principal</option>
-          <option value="teacher">Teacher</option>
-          <option value="clerk">Clerk</option>
-          <option value="accountant">Accountant</option>
-          <option value="admin">Admin</option>
-        </select>
+        <SearchSelect
+          value={role}
+          onChange={(value) => setRole(value as "teacher")}
+          options={[
+            { value: "principal", label: "Principal" },
+            { value: "teacher", label: "Teacher" },
+            { value: "clerk", label: "Clerk" },
+            { value: "accountant", label: "Accountant" },
+            { value: "admin", label: "Admin" },
+          ]}
+        />
       </Field>
       <div className="flex gap-2 md:col-span-2">
         <Button type="submit">Save</Button>

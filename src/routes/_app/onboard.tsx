@@ -6,6 +6,8 @@ import { createInstitution } from "@/lib/erp/api";
 import { useDesk } from "@/lib/erp/use-desk";
 import { useCurrentUserState } from "@/lib/auth/use-current-user";
 import { Button, Field, control } from "@/components/kit";
+import { SearchSelect } from "@/components/search-select";
+import { INDIAN_BOARDS } from "@/lib/erp/boards";
 
 export const Route = createFileRoute("/_app/onboard")({ component: Onboard });
 
@@ -110,14 +112,23 @@ function Onboard() {
               <input className={control} value={form.name} onChange={(e) => set("name", e.target.value)} required />
             </Field>
             <Field label="Type">
-              <select className={control} value={form.type} onChange={(e) => set("type", e.target.value as Form["type"])}>
-                <option value="School">School</option>
-                <option value="Junior">Junior college</option>
-                <option value="Senior">Senior college</option>
-              </select>
+              <SearchSelect
+                value={form.type}
+                onChange={(value) => set("type", value as Form["type"])}
+                options={[
+                  { value: "School", label: "School" },
+                  { value: "Junior", label: "Junior college" },
+                  { value: "Senior", label: "Senior college" },
+                ]}
+              />
             </Field>
             <Field label="Board or university">
-              <input className={control} value={form.board} onChange={(e) => set("board", e.target.value)} placeholder="CBSE, State Board…" />
+              <SearchSelect
+                value={form.board}
+                onChange={(value) => set("board", value)}
+                options={INDIAN_BOARDS}
+                placeholder="Type CBSE, MSBSHSE, Maharashtra…"
+              />
             </Field>
             <Field label="UDISE or college code">
               <input className={control} value={form.regCode} onChange={(e) => set("regCode", e.target.value)} />
@@ -213,7 +224,7 @@ function Row({ k, v }: { k: string; v: string }) {
 function validate(step: number, form: Form) {
   if (step === 0) {
     if (form.name.trim().length < 2) return "Institution name needs at least 2 characters.";
-    if (form.board.trim().length < 2) return "Enter the board or university.";
+    if (!form.board.trim()) return "Choose the board or university.";
     if (!/^\d{10}$/.test(form.phone)) return "Office mobile must be 10 digits.";
     if (form.address.trim().length < 4) return "Address needs at least 4 characters.";
   }
