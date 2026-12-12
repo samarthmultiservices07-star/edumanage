@@ -7,6 +7,6 @@ export const Route = createFileRoute("/login")({ component: Login });
 function Login() {
   const { user, isPending } = useCurrentUserState();
   if (isPending) return <Splash />;
-  if (user) return <Navigate to="/" />;
+  if (user) return <Navigate to="/desk" />;
   return <Welcome />;
 }

@@ -14,6 +14,7 @@ import { Route as LoginRouteImport } from './routes/login'
 import { Route as AppIndexRouteImport } from './routes/_app/index'
 import { Route as AppAdmissionRouteImport } from './routes/_app/admission'
 import { Route as AppAttendanceRouteImport } from './routes/_app/attendance'
+import { Route as AppDeskRouteImport } from './routes/_app/desk'
 import { Route as AppExamsRouteImport } from './routes/_app/exams'
 import { Route as AppFeesRouteImport } from './routes/_app/fees'
 import { Route as AppInstitutionRouteImport } from './routes/_app/institution'
@@ -43,6 +44,11 @@ const AppAdmissionRoute = AppAdmissionRouteImport.update({
 const AppAttendanceRoute = AppAttendanceRouteImport.update({
   id: '/attendance',
   path: '/attendance',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppDeskRoute = AppDeskRouteImport.update({
+  id: '/desk',
+  path: '/desk',
   getParentRoute: () => AppRoute,
 } as any)
 const AppExamsRoute = AppExamsRouteImport.update({
@@ -81,6 +87,7 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/admission': typeof AppAdmissionRoute
   '/attendance': typeof AppAttendanceRoute
+  '/desk': typeof AppDeskRoute
   '/exams': typeof AppExamsRoute
   '/fees': typeof AppFeesRoute
   '/institution': typeof AppInstitutionRoute
@@ -92,6 +99,7 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/admission': typeof AppAdmissionRoute
   '/attendance': typeof AppAttendanceRoute
+  '/desk': typeof AppDeskRoute
   '/exams': typeof AppExamsRoute
   '/fees': typeof AppFeesRoute
   '/institution': typeof AppInstitutionRoute
@@ -106,6 +114,7 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/_app/admission': typeof AppAdmissionRoute
   '/_app/attendance': typeof AppAttendanceRoute
+  '/_app/desk': typeof AppDeskRoute
   '/_app/exams': typeof AppExamsRoute
   '/_app/fees': typeof AppFeesRoute
   '/_app/institution': typeof AppInstitutionRoute
@@ -121,6 +130,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/admission'
     | '/attendance'
+    | '/desk'
     | '/exams'
     | '/fees'
     | '/institution'
@@ -132,6 +142,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/admission'
     | '/attendance'
+    | '/desk'
     | '/exams'
     | '/fees'
     | '/institution'
@@ -145,6 +156,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/_app/admission'
     | '/_app/attendance'
+    | '/_app/desk'
     | '/_app/exams'
     | '/_app/fees'
     | '/_app/institution'
@@ -197,6 +209,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppAttendanceRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/desk': {
+      id: '/_app/desk'
+      path: '/desk'
+      fullPath: '/desk'
+      preLoaderRoute: typeof AppDeskRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/exams': {
       id: '/_app/exams'
       path: '/exams'
@@ -245,6 +264,7 @@ declare module '@tanstack/react-router' {
 interface AppRouteChildren {
   AppAdmissionRoute: typeof AppAdmissionRoute
   AppAttendanceRoute: typeof AppAttendanceRoute
+  AppDeskRoute: typeof AppDeskRoute
   AppExamsRoute: typeof AppExamsRoute
   AppFeesRoute: typeof AppFeesRoute
   AppInstitutionRoute: typeof AppInstitutionRoute
@@ -256,6 +276,7 @@ interface AppRouteChildren {
 const AppRouteChildren: AppRouteChildren = {
   AppAdmissionRoute: AppAdmissionRoute,
   AppAttendanceRoute: AppAttendanceRoute,
+  AppDeskRoute: AppDeskRoute,
   AppExamsRoute: AppExamsRoute,
   AppFeesRoute: AppFeesRoute,
   AppInstitutionRoute: AppInstitutionRoute,

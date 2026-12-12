@@ -22,6 +22,10 @@ Parent and student portals, offline mode, and SMS/WhatsApp are not in this previ
 - **Vercel:** the web app. Every push to `main` deploys.
 - **Neon Postgres 17, Singapore** (`aws-ap-southeast-1`): project **EduManage**, id `wild-sunset-98256726`, database `edumanage`
 
-Schema lives in `migrations/`. Do not put connection strings in this repository. Vercel reads `DATABASE_URL` from its environment, not from the repo.
+## How a change ships
+
+1. The change is committed and pushed to GitHub `main`.
+2. Vercel builds that push and serves the site.
+3. Neon stays the database. The connection string lives in Vercel's `DATABASE_URL`, not in the repository.
 
 TanStack Start, React, Tailwind, Better Auth.

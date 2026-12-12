@@ -19,7 +19,7 @@ import { UserButton } from "@/lib/auth/gates";
 import { getDesk } from "@/lib/erp/api";
 
 const NAV = [
-  { to: "/", label: "Dashboard", alt: "1", module: "", icon: LayoutDashboard },
+  { to: "/desk", label: "Dashboard", alt: "1", module: "", icon: LayoutDashboard },
   { to: "/institution", label: "Institution", alt: "2", module: "institution", icon: Building2 },
   { to: "/people", label: "People", alt: "3", module: "people", icon: Users },
   { to: "/admission", label: "Admission", alt: "4", module: "admission", icon: UserPlus },
@@ -259,7 +259,7 @@ function NavList({
   return (
     <nav className="flex flex-col gap-1 px-2">
       {items.map((item) => {
-        const on = item.to === "/" ? path === "/" : path.startsWith(item.to);
+        const on = path === item.to;
         const Icon = item.icon;
         return (
           <Link
