@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.vercel/
+.grok/
+screenshots/
+artifacts/
+attachments/
+*.log
+.env
+.env.*
+!.env.example
+.DS_Store
+*.local
+pglite-data/
