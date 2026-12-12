@@ -1,5 +1,5 @@
 import { useState, type FormEvent, type ReactNode } from "react";
-import { Link, useRouter } from "@tanstack/react-router";
+import { Link } from "@tanstack/react-router";
 import { authClient, GROK_PROVIDERS, signIn } from "@/lib/auth/client";
 import { Button, Field, control } from "@/components/kit";
 
@@ -41,7 +41,6 @@ export function AuthScreen({
 }
 
 export function EmailAuthForm({ mode }: { mode: "in" | "up" }) {
-  const router = useRouter();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -56,16 +55,26 @@ export function EmailAuthForm({ mode }: { mode: "in" | "up" }) {
       return;
     }
     setPending(true);
-    const result =
-      mode === "up"
-        ? await authClient.signUp.email({ email, password, name, callbackURL: "/desk" })
-        : await authClient.signIn.email({ email, password, callbackURL: "/desk" });
-    setPending(false);
-    if (result.error) {
-      setError(result.error.message ?? (mode === "up" ? "Could not create the account." : "Could not sign in."));
-      return;
+    try {
+      const result =
+        mode === "up"
+          ? await authClient.signUp.email({ email, password, name, callbackURL: "/desk" })
+          : await authClient.signIn.email({ email, password, callbackURL: "/desk" });
+      if (result.error) {
+        const raw = result.error.message ?? "";
+        setError(
+          raw.toLowerCase().includes("invalid email or password")
+            ? "No account for this email, or the password is wrong. Create an account first — signing in does not create one."
+            : raw || (mode === "up" ? "Could not create the account." : "Could not sign in."),
+        );
+        setPending(false);
+        return;
+      }
+      window.location.assign("/desk");
+    } catch {
+      setError(mode === "up" ? "Could not create the account." : "Could not sign in.");
+      setPending(false);
     }
-    await router.navigate({ to: "/desk" });
   }
 
   return (
